@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AssemblyName>RQRouteOptimizer</AssemblyName>
+    <RootNamespace>RQ.App</RootNamespace>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\rq.ico</ApplicationIcon>
+    <!-- O manifesto declara PerMonitorV2 para WPF; o aviso WFO0003 vale só para apps WinForms. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Resource Include="Assets\rq.ico" />
+    <EmbeddedResource Include="Assets\world-land.txt" LogicalName="world-land.txt" />
+    <ProjectReference Include="..\RQRouteOptimizer.Windows\RQRouteOptimizer.Windows.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,4 @@
+Geografia do mapa: Natural Earth (naturalearthdata.com), domínio público.
+Geometria reaproveitada do protótipo RQ_Launcher_Selecionado.html (conceito 03).
+Projeção equirretangular: longitude -103 a 62 (1000 unidades), latitude 75 a -58 (580 unidades).
+O mapa é ilustrativo. Ele não representa cabos, roteadores nem o caminho físico do tráfego.
