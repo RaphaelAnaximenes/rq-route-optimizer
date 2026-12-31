@@ -1,0 +1,21 @@
+<UserControl x:Class="RQ.App.Views.DiagnosticsView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="clr-namespace:RQ.App.Controls" xmlns:vm="clr-namespace:RQ.App.ViewModels">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel Margin="0,0,4,8">
+    <Border Style="{StaticResource Card}" Margin="0,0,0,14"><StackPanel>
+      <TextBlock Text="{StaticResource Diag.Ends}" Style="{StaticResource H2}"/><TextBlock Text="{Binding TargetText}" Margin="0,4,0,2"/><TextBlock Text="{Binding EndpointHint}" Style="{StaticResource Aux}"/>
+      <ItemsControl ItemsSource="{Binding Endpoints}" Focusable="False" Margin="0,8,0,0"><ItemsControl.ItemTemplate><DataTemplate><Border CornerRadius="8" Background="{StaticResource SurfaceRaised}" Padding="12,8" Margin="0,0,0,6"><DockPanel><Button x:Name="use" DockPanel.Dock="Right" Content="{StaticResource Diag.Use}" Command="{Binding DataContext.ConfirmEndpoint, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"/><StackPanel><TextBlock Text="{Binding Text}" FontWeight="SemiBold"/><TextBlock Text="{Binding Reason}" Style="{StaticResource Aux}"/></StackPanel></DockPanel></Border>
+        <DataTemplate.Triggers><DataTrigger Binding="{Binding IsCurrent}" Value="True"><Setter TargetName="use" Property="IsEnabled" Value="False"/><Setter TargetName="use" Property="Content" Value="{StaticResource Diag.Current}"/></DataTrigger></DataTemplate.Triggers></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+      <Button Content="{StaticResource Diag.Find}" Command="{Binding FindEndpoints}" HorizontalAlignment="Left" Margin="0,8,0,0"/>
+      <TextBlock Text="{Binding Status}" Style="{StaticResource Aux}" Margin="0,6,0,0" AutomationProperties.LiveSetting="Polite"/>
+    </StackPanel></Border>
+    <Border Style="{StaticResource Card}" Margin="0,0,0,14"><StackPanel>
+      <TextBlock Text="{StaticResource Diag.Tests}" Style="{StaticResource H2}"/><TextBlock Text="{StaticResource Diag.TestsText}" Style="{StaticResource Aux}" Margin="0,2,0,10"/>
+      <WrapPanel><Button Content="{StaticResource Map.Measure}" Command="{Binding MeasureRoute}" Margin="0,0,8,0"/><Button Content="{StaticResource Diag.PathPing}" Command="{Binding PathPing}" Margin="0,0,8,0"/><Button Content="{StaticResource Diag.StopTest}" Command="{Binding CancelTrace}" Visibility="{Binding Tracing, Converter={StaticResource Vis}}"/></WrapPanel>
+      <TextBlock Text="{Binding TraceStatus}" Style="{StaticResource OkText}" Margin="0,8,0,0"/>
+    </StackPanel></Border>
+    <Border Style="{StaticResource Card}"><StackPanel>
+      <TextBlock Text="{StaticResource Diag.Title}" Style="{StaticResource H2}"/><TextBlock Text="{StaticResource Diag.Text}" Style="{StaticResource Aux}" Margin="0,2,0,10"/>
+      <WrapPanel Margin="0,0,0,4"><Button Content="{StaticResource Diag.Refresh}" Command="{Binding RefreshDiagnostics}" Margin="0,0,8,6"/><Button Content="{StaticResource Diag.Save}" Command="{Binding SaveDiagnostics}" Margin="0,0,8,6"/><Button Content="{StaticResource Diag.Support}" ToolTip="{StaticResource Diag.SupportTip}" Command="{Binding SaveSupport}" Margin="0,0,8,6"/><Button Content="{StaticResource Diag.WireGuard}" Command="{Binding OpenWireGuard}" Margin="0,0,0,6"/></WrapPanel>
+      <TextBox Style="{StaticResource Console}" Text="{Binding DiagnosticsText, Mode=OneWay}" MinHeight="220" MaxHeight="460" AutomationProperties.Name="{StaticResource Diag.Title}"/>
+    </StackPanel></Border>
+  </StackPanel></ScrollViewer>
+</UserControl>

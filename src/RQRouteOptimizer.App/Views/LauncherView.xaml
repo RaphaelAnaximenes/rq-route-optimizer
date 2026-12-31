@@ -1,0 +1,121 @@
+<UserControl x:Class="RQ.App.Views.LauncherView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="clr-namespace:RQ.App.Controls" xmlns:vm="clr-namespace:RQ.App.ViewModels" SizeChanged="OnSizeChanged">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+    <Grid x:Name="Root" Margin="0,0,4,0">
+      <Grid.ColumnDefinitions><ColumnDefinition x:Name="LeftCol" Width="41*"/><ColumnDefinition x:Name="GapCol" Width="16"/><ColumnDefinition x:Name="RightCol" Width="59*"/></Grid.ColumnDefinitions>
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+
+      <Border x:Name="Prepare" Style="{StaticResource Card}" Margin="0,0,0,14">
+        <StackPanel>
+          <TextBlock Text="{StaticResource Hero.Eyebrow}" Style="{StaticResource Aux}"/>
+          <TextBlock FontSize="28" FontWeight="SemiBold" LineHeight="33" Margin="0,4,0,6" AutomationProperties.HeadingLevel="Level1"><Run Text="{StaticResource Hero.Title1}"/><LineBreak/><Run Text="{StaticResource Hero.Title2}"/></TextBlock>
+          <TextBlock Text="{StaticResource Hero.Text}" Foreground="{StaticResource Muted}" FontSize="13"/>
+          <WrapPanel Margin="0,10,0,4">
+            <Border Style="{StaticResource Chip}"><TextBlock Text="{Binding ProfileTag}" Style="{StaticResource Aux}"/></Border>
+            <Border Style="{StaticResource Chip}"><TextBlock Text="{Binding ModeTag}" Style="{StaticResource Aux}"/></Border>
+          </WrapPanel>
+          <ItemsControl ItemsSource="{Binding Steps}" Focusable="False">
+            <ItemsControl.ItemTemplate><DataTemplate DataType="{x:Type vm:StepVm}">
+              <Border x:Name="row" CornerRadius="8" Background="{StaticResource SurfaceRaised}" BorderBrush="{StaticResource Border}" BorderThickness="1" Padding="12,8" Margin="0,0,0,8">
+                <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <Border Width="28" Height="28" CornerRadius="14" BorderThickness="1" BorderBrush="{StaticResource Border}" Background="{StaticResource Surface}" Margin="0,0,11,0" VerticalAlignment="Center"><TextBlock x:Name="badge" Text="{Binding Badge}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource Accent}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="13"/><TextBlock Text="{Binding Detail}" Style="{StaticResource Aux}"/></StackPanel>
+                  <TextBlock x:Name="state" Grid.Column="2" Text="{Binding StatusText}" Style="{StaticResource Aux}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                </Grid></Border>
+              <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Status}" Value="Running"><Setter TargetName="row" Property="BorderBrush" Value="{StaticResource Accent}"/><Setter TargetName="state" Property="Foreground" Value="{StaticResource Accent}"/></DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="Verified"><Setter TargetName="badge" Property="Foreground" Value="{StaticResource Success}"/><Setter TargetName="state" Property="Foreground" Value="{StaticResource Success}"/></DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="Warning"><Setter TargetName="badge" Property="Foreground" Value="{StaticResource Warning}"/><Setter TargetName="state" Property="Foreground" Value="{StaticResource Warning}"/></DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="Failed"><Setter TargetName="badge" Property="Foreground" Value="{StaticResource Error}"/><Setter TargetName="state" Property="Foreground" Value="{StaticResource Error}"/></DataTrigger>
+              </DataTemplate.Triggers>
+            </DataTemplate></ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Button x:Name="PrimaryAction" Content="{Binding PrimaryLabel}" Command="{Binding Primary}" Style="{StaticResource PrimaryButton}" MinHeight="46" FontSize="15" Margin="0,6,0,0"/>
+          <TextBlock Text="{Binding Hint}" Style="{StaticResource Aux}" Margin="0,7,0,0"/>
+          <TextBlock Text="{Binding Status}" FontSize="13" FontWeight="SemiBold" Margin="0,3,0,6" AutomationProperties.LiveSetting="Polite"/>
+          <WrapPanel>
+            <Button Content="{StaticResource Btn.Cancel}" Command="{Binding CancelSession}" Margin="0,4,8,0" Visibility="{Binding SessionActive, Converter={StaticResource Vis}}"/>
+            <Button Content="{StaticResource Btn.PlayCurrent}" Command="{Binding PlayCurrent}" Margin="0,4,8,0"/>
+            <Button Content="{StaticResource Btn.Restore}" Command="{Binding Restore}" Margin="0,4,0,0"/>
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+
+      <Grid x:Name="RightSide" Grid.Column="2">
+        <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+          <DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                <Button Content="{StaticResource Map.Measure}" Command="{Binding MeasureRoute}" Margin="0,0,8,0"/><Button Content="{Binding HopsLabel}" Command="{Binding ToggleHops}"/></StackPanel>
+              <StackPanel><TextBlock Text="{StaticResource Map.Title}" Style="{StaticResource H2}"/><TextBlock Text="{Binding MapSubtitle}" Style="{StaticResource Aux}"/><TextBlock Text="{Binding TraceStatus}" Style="{StaticResource OkText}" FontSize="12"/></StackPanel>
+            </DockPanel>
+            <ItemsControl DockPanel.Dock="Bottom" ItemsSource="{Binding Map.Topology}" Focusable="False" Margin="0,10,-6,0">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate><DataTemplate><Border CornerRadius="7" Background="{StaticResource SurfaceRaised}" Padding="9,6" Margin="0,0,6,0"><StackPanel><TextBlock x:Name="t" Text="{Binding Title}" FontSize="12" FontWeight="SemiBold"/><TextBlock Text="{Binding Detail}" Style="{StaticResource Aux}" FontSize="11.5"/><TextBlock x:Name="s" FontSize="11.5" Visibility="Collapsed"/></StackPanel></Border>
+                <DataTemplate.Triggers><DataTrigger Binding="{Binding State}" Value="Unverified"><Setter TargetName="s" Property="Visibility" Value="Visible"/><Setter TargetName="s" Property="Text" Value="não verificado"/><Setter TargetName="s" Property="Foreground" Value="{StaticResource Warning}"/></DataTrigger></DataTemplate.Triggers></DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <WrapPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+              <StackPanel Orientation="Horizontal" Margin="0,0,14,0"><Line X2="22" Stroke="{StaticResource Accent}" StrokeThickness="2.4" VerticalAlignment="Center" Margin="0,0,6,0"/><TextBlock Text="{StaticResource Map.Selected}" Style="{StaticResource Aux}"/></StackPanel>
+              <StackPanel Orientation="Horizontal" Margin="0,0,14,0" Visibility="{Binding HasReference, Converter={StaticResource Vis}}"><Line X2="22" Stroke="{StaticResource Muted}" StrokeThickness="2" StrokeDashArray="3,2" VerticalAlignment="Center" Margin="0,0,6,0"/><TextBlock Text="{StaticResource Map.Reference}" Style="{StaticResource Aux}"/></StackPanel>
+              <TextBlock Text="{StaticResource Map.Credit}" Style="{StaticResource Aux}" Margin="0,0,14,0"/>
+              <TextBlock Text="{Binding Map.Caption}"><TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource Aux}"><Style.Triggers><DataTrigger Binding="{Binding Map.Points.Count}" Value="0"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock>
+            </WrapPanel>
+            <Grid MinHeight="206">
+              <Border CornerRadius="9" BorderBrush="{StaticResource Border}" BorderThickness="1" Visibility="{Binding ShowMap, Converter={StaticResource Vis}}"><c:RouteMap Model="{Binding Map}" Margin="1" MinHeight="204"/></Border>
+              <Border CornerRadius="9" BorderBrush="{StaticResource Border}" BorderThickness="1" Background="{StaticResource ConsoleBackground}" Padding="10,8" Visibility="{Binding ShowHops, Converter={StaticResource Vis}}">
+                <DockPanel>
+                  <Grid DockPanel.Dock="Top" Margin="0,0,14,6"><Grid.ColumnDefinitions><ColumnDefinition Width="44"/><ColumnDefinition Width="2*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="76"/><ColumnDefinition Width="2*"/></Grid.ColumnDefinitions>
+                    <TextBlock Text="{StaticResource Hop.Number}" Style="{StaticResource Aux}"/><TextBlock Grid.Column="1" Text="{StaticResource Hop.Address}" Style="{StaticResource Aux}"/><TextBlock Grid.Column="2" Text="{StaticResource Hop.Scope}" Style="{StaticResource Aux}"/><TextBlock Grid.Column="3" Text="{StaticResource Hop.Rtt}" Style="{StaticResource Aux}"/><TextBlock Grid.Column="4" Text="{StaticResource Hop.Place}" Style="{StaticResource Aux}"/></Grid>
+                  <Grid><TextBlock Text="{StaticResource Map.NoHops}" Style="{StaticResource Aux}"/>
+                    <ScrollViewer Height="190" VerticalScrollBarVisibility="Auto" Background="{StaticResource ConsoleBackground}" Visibility="{Binding HasHops, Converter={StaticResource Vis}}"><ItemsControl ItemsSource="{Binding Hops}" Focusable="False"><ItemsControl.ItemTemplate><DataTemplate>
+                      <Grid Margin="0,2"><Grid.ColumnDefinitions><ColumnDefinition Width="44"/><ColumnDefinition Width="2*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="76"/><ColumnDefinition Width="2*"/></Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding Number}" FontSize="12"/><TextBlock Grid.Column="1" Text="{Binding Address}" FontSize="12"/><TextBlock Grid.Column="2" Text="{Binding Scope}" FontSize="12"/><TextBlock Grid.Column="3" Text="{Binding Rtt}" FontSize="12"/><TextBlock Grid.Column="4" Text="{Binding Location}" FontSize="12"/></Grid>
+                    </DataTemplate></ItemsControl.ItemTemplate></ItemsControl></ScrollViewer></Grid>
+                </DockPanel>
+              </Border>
+            </Grid>
+          </DockPanel>
+        </Border>
+        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,0,0,14">
+          <StackPanel>
+            <DockPanel Margin="0,0,0,10"><Button DockPanel.Dock="Right" Content="{StaticResource Conn.Add}" Command="{Binding AddProfile}" VerticalAlignment="Top" Margin="10,0,0,0"/>
+              <StackPanel><TextBlock Text="{StaticResource Conn.Title}" Style="{StaticResource H2}"/><TextBlock Text="{StaticResource Conn.Text}" Style="{StaticResource Aux}"/></StackPanel></DockPanel>
+            <ItemsControl ItemsSource="{Binding Profiles}" Focusable="False" Margin="0,0,-8,-8">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="3"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate><DataTemplate DataType="{x:Type vm:ProfileVm}"><Grid Margin="0,0,8,8">
+                <RadioButton Style="{StaticResource ProfileCard}" GroupName="conn" IsChecked="{Binding IsSelected, Mode=OneWay}" Command="{Binding Select}" AutomationProperties.Name="{Binding AccessibleName}">
+                  <StackPanel><TextBlock Text="{Binding Label}" FontWeight="SemiBold" FontSize="13"/><TextBlock Text="{Binding Kind}" Style="{StaticResource Aux}"/>
+                    <TextBlock Margin="0,4,0,0"><Run Text="{Binding Value, Mode=OneWay}" FontSize="18" FontWeight="SemiBold"/><Run Text=" ms" FontSize="11" Foreground="{StaticResource Muted}"/></TextBlock><TextBlock Text="{Binding Note}" Style="{StaticResource Aux}" FontSize="11.5"/></StackPanel>
+                </RadioButton>
+                <Button Content="{StaticResource Conn.Remove}" Command="{Binding Remove}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,4,4"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource LinkButton}"><Style.Triggers><DataTrigger Binding="{Binding Remove}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></Button.Style></Button>
+              </Grid></DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <Border x:Name="MetricsCard" Grid.Row="1" Style="{StaticResource Card}" Margin="0,0,0,8">
+        <StackPanel>
+          <TextBlock Text="{StaticResource Metrics.Title}" Style="{StaticResource H2}"/><TextBlock Text="{Binding MetricsNote}" Style="{StaticResource Aux}" Margin="0,0,0,12"/>
+          <UniformGrid Columns="4">
+            <StackPanel><TextBlock Text="{StaticResource Metrics.Avg}" Style="{StaticResource Aux}"/><TextBlock Text="{Binding Average}" Style="{StaticResource MetricValue}" Foreground="{StaticResource Accent}"/></StackPanel>
+            <StackPanel><TextBlock Text="{StaticResource Metrics.P95}" Style="{StaticResource Aux}"/><TextBlock Text="{Binding P95}" Style="{StaticResource MetricValue}"/></StackPanel>
+            <StackPanel><TextBlock Text="{StaticResource Metrics.Jitter}" Style="{StaticResource Aux}"/><TextBlock Text="{Binding Jitter}" Style="{StaticResource MetricValue}"/></StackPanel>
+            <StackPanel><TextBlock Text="{StaticResource Metrics.Fail}" Style="{StaticResource Aux}"/><TextBlock Text="{Binding Failures}" Style="{StaticResource MetricValue}"/></StackPanel>
+          </UniformGrid>
+          <Border BorderBrush="{StaticResource Border}" BorderThickness="0,1,0,0" Margin="0,12,0,0" Padding="0,10,0,0"><TextBlock Text="{Binding MetricsDetail}" Style="{StaticResource Aux}"/></Border>
+        </StackPanel>
+      </Border>
+      <Border x:Name="ConsoleCard" Grid.Row="1" Grid.Column="2" Style="{StaticResource Card}" Margin="0,0,0,8">
+        <DockPanel>
+          <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+            <WrapPanel DockPanel.Dock="Right" HorizontalAlignment="Right"><CheckBox Content="{StaticResource Console.Auto}" IsChecked="{Binding AutoScroll}" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
+              <Button Content="{StaticResource Console.Copy}" Command="{Binding CopyConsole}" Style="{StaticResource LinkButton}"/><Button Content="{StaticResource Console.Save}" Command="{Binding SaveReport}" Style="{StaticResource LinkButton}"/><Button Content="{StaticResource Console.Logs}" Command="{Binding OpenLogs}" Style="{StaticResource LinkButton}"/></WrapPanel>
+            <TextBlock Text="{StaticResource Console.Title}" Style="{StaticResource H2}"/>
+          </DockPanel>
+          <TextBox x:Name="ConsoleBox" Style="{StaticResource Console}" Text="{Binding ConsoleText, Mode=OneWay}" Height="128" AutomationProperties.Name="{StaticResource Console.Title}" TextChanged="OnConsole"/>
+        </DockPanel>
+      </Border>
+    </Grid>
+  </ScrollViewer>
+</UserControl>
