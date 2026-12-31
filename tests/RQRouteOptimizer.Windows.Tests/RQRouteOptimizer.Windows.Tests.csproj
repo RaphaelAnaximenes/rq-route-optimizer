@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>RQ.Windows.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <Using Include="Xunit" />
+    <ProjectReference Include="..\..\src\RQRouteOptimizer.Windows\RQRouteOptimizer.Windows.csproj" />
+    <ProjectReference Include="..\..\src\RQRouteOptimizer.Cli\RQRouteOptimizer.Cli.csproj" />
+    <ProjectReference Include="..\MockGame\MockGame.csproj" />
+  </ItemGroup>
+</Project>
