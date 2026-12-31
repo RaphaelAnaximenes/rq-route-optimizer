@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RQRouteOptimizer.Core/RQRouteOptimizer.Core.csproj" />
+    <Project Path="src/RQRouteOptimizer.Windows/RQRouteOptimizer.Windows.csproj" />
+    <Project Path="src/RQRouteOptimizer.Cli/RQRouteOptimizer.Cli.csproj" />
+    <Project Path="src/RQRouteOptimizer.App/RQRouteOptimizer.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RQRouteOptimizer.Core.Tests/RQRouteOptimizer.Core.Tests.csproj" />
+    <Project Path="tests/RQRouteOptimizer.Windows.Tests/RQRouteOptimizer.Windows.Tests.csproj" />
+    <Project Path="tests/RQRouteOptimizer.App.Tests/RQRouteOptimizer.App.Tests.csproj" />
+    <Project Path="tests/MockGame/MockGame.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,23 @@
+<Project>
+  <PropertyGroup>
+    <Version>0.3.0-beta.2</Version>
+    <AssemblyVersion>0.3.0.0</AssemblyVersion>
+    <FileVersion>0.3.0.2</FileVersion>
+    <Product>RQ Route Optimizer — Launcher</Product>
+    <Company>RQ Route Optimizer (projeto independente)</Company>
+    <Description>Launcher complementar de terceiros, sem vínculo oficial com o jogo.</Description>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <NeutralLanguage>pt-BR</NeutralLanguage>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <!-- Tira o caminho local (e o nome do usuário) dos binários e dos rastros de erro. -->
+    <PathMap>$(MSBuildThisFileDirectory)=/rq/</PathMap>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <SatelliteResourceLanguages>pt-BR</SatelliteResourceLanguages>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+</Project>
